@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path fill="#d9b987" d="M32 4 59 55 32 39 5 55 32 4Zm0 13L20 42l12-9 12 9z" fill-rule="evenodd"/>
-  <path fill="#d9b987" d="m32 44 3 5-3 11-3-11Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#d9b987">
+  <title>Veyra Aviation</title>
+  <path d="M1 9 18 13 32 41 46 13 63 9 32 58Z"/>
+  <path d="M23 14 30 16 32 25 34 16 41 14 32 35Z"/>
 </svg>

@@ -1,10 +1,10 @@
-# Aurelis Flight
+# Veyra Aviation
 
 [**Open the live experience ↗**](https://djordje3002.github.io/AurelisFlight/) · [Aircraft](https://djordje3002.github.io/AurelisFlight/#aircraft) · [Cabin plan](https://djordje3002.github.io/AurelisFlight/#cabin) · [Routes](https://djordje3002.github.io/AurelisFlight/#world)
 
-Aurelis is a fictional private aviation brand. This interactive site follows one journey from the passenger window to a view of the whole aircraft, then opens up the cabin and traces possible flights across a rotating globe.
+Veyra Aviation is a fictional private aviation brand. This interactive site follows one journey from the passenger window to a view of the whole aircraft, then opens up the cabin and traces possible flights across a rotating globe.
 
-![Sunset over the clouds, the view through the Aurelis window](horizon.webp)
+![Sunset over the clouds, the view through the Veyra window](horizon.webp)
 
 ## Take the tour
 
@@ -63,7 +63,7 @@ Visit [localhost on port 8000](http://localhost:8000/). A local server is option
 | [flight.css](flight.css) | Window construction, typography, responsive layout and motion preferences |
 | [flight.js](flight.js) | Scroll timeline, chapter links, route selection, itinerary export and sound |
 | [globe.js](globe.js) | Globe projection, geographic outlines, city coordinates and pointer interaction |
-| [cabin.svg](cabin.svg) and [emblem.svg](emblem.svg) | Vector cabin plan and Aurelis insignia |
+| [cabin.svg](cabin.svg) and [emblem.svg](emblem.svg) | Vector cabin plan and Veyra insignia |
 | [horizon.webp](horizon.webp) and [a1.webp](a1.webp) | Original AI-generated cloudscape and aircraft artwork, optimised for the web |
 | [manrope.woff2](manrope.woff2) | Locally served Manrope typeface under the [SIL Open Font License](Manrope-LICENSE.txt) |
 | [test.cjs](test.cjs) | Optional browser smoke test for desktop, mobile and reduced motion |

@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Aurelis — Private Aviation</title>
-  <meta name="description" content="Open the window above the clouds, explore the Aurelis A1 cabin and plan a private flight in an interactive aviation concept.">
+  <title>Veyra Aviation — Private Flights</title>
+  <meta name="description" content="Open the window above the clouds, explore the Veyra A1 cabin and plan a private flight in an interactive aviation concept.">
   <meta name="theme-color" content="#110f0e">
-  <link rel="icon" href="emblem.svg">
+  <link rel="icon" href="emblem.svg?v=4">
   <link rel="preload" href="horizon.webp" as="image">
   <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="flight.css?v=3">
+  <link rel="stylesheet" href="flight.css?v=4">
   <script src="globe.js?v=3" defer></script>
-  <script src="flight.js?v=3" defer></script>
+  <script src="flight.js?v=4" defer></script>
 </head>
 <body>
   <main>
     <div class="stage">
       <header role="banner">
-        <a class="brand" href="#experience" aria-label="Aurelis home"><img src="emblem.svg" alt="">Aurelis</a>
+        <a class="brand" href="#experience" aria-label="Veyra home"><img src="emblem.svg?v=4" alt="">Veyra</a>
         <nav id="links" aria-label="Flight chapters">
           <a href="#experience">The experience</a>
           <a href="#aircraft">Our aircraft</a>
@@ -36,7 +36,7 @@
         </div>
         <div class="intro">
           <h1>Beyond<br>luxury.</h1>
-          <p>Time is yours again.<br>Private aviation by Aurelis.</p>
+          <p>Time is yours again.<br>Private aviation by Veyra.</p>
           <button id="discover">Scroll to explore <span>↓</span></button>
         </div>
       </section>
@@ -44,12 +44,12 @@
         <h2 class="split"><span>Fly in</span> <span>freedom.</span></h2>
         <div class="craft">
           <img class="outline" src="cabin.svg" alt="Floor plan of the twelve-seat cabin">
-          <img class="plane" src="a1.webp" alt="Aurelis A1 in obsidian black with champagne trim">
+          <img class="plane" src="a1.webp" alt="Veyra A1 in obsidian black with champagne trim">
         </div>
         <div class="facts">
           <div class="specs">
             <small>The signature aircraft</small>
-            <h2>Aurelis <em>A1</em></h2>
+            <h2>Veyra <em>A1</em></h2>
             <dl>
               <div><dt>Cabin</dt><dd>12 guests</dd></div>
               <div><dt>Flight class</dt><dd>Long range</dd></div>
@@ -68,7 +68,7 @@
         <h2>Limitless.</h2>
         <canvas id="earth" aria-label="Rotating dotted globe showing the featured flight route"></canvas>
         <article class="ticket">
-          <small>Aurelis <img src="emblem.svg" alt=""></small>
+          <small>Veyra <img src="emblem.svg?v=4" alt=""></small>
           <h3>Your world.<br>Closer.</h3>
           <div class="route" aria-live="polite">
             <div><small>From</small><strong id="from"></strong></div>
@@ -89,7 +89,7 @@
   </main>
   <footer>
     <div class="footer-row">
-      <a class="brand" href="#experience" aria-label="Aurelis home page"><img src="emblem.svg" alt="">Aurelis</a>
+      <a class="brand" href="#experience" aria-label="Veyra home page"><img src="emblem.svg?v=4" alt="">Veyra</a>
       <div class="footer-links" role="navigation" aria-label="Footer">
         <a href="#experience">The experience</a>
         <a href="#aircraft">Our aircraft</a>
@@ -99,13 +99,13 @@
       <a class="return" href="#experience">Back to top <span aria-hidden="true">↑</span></a>
     </div>
     <div class="footer-row colophon">
-      <span>© 2026 Aurelis Private Aviation</span>
+      <span>© 2026 Veyra Aviation</span>
       <a href="https://github.com/Djordje3002/AurelisFlight">View project ↗</a>
     </div>
   </footer>
   <dialog aria-labelledby="planner">
     <button id="close" aria-label="Close flight planner">×</button>
-    <small>Aurelis &nbsp; / &nbsp; Private aviation</small>
+    <small>Veyra &nbsp; / &nbsp; Private aviation</small>
     <h2 id="planner">Plan your flight.</h2>
     <form>
       <label>From<input name="origin" required maxlength="60" placeholder="Departure city"></label>

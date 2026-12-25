@@ -204,10 +204,10 @@ form.onsubmit=event=>{
     (!from?fields.origin:fields.destination).setCustomValidity('Choose two different cities.');
     return form.reportValidity();
   }
-  const text=['AURELIS   /   FLIGHT BRIEF','',from+' → '+to,data.date+'  ·  '+data.guests+' guest(s)','Aircraft   Aurelis A1','',data.notes.trim(),'','Concept itinerary only. No reservation has been made.'].join('\n');
+  const text=['VEYRA   /   FLIGHT BRIEF','',from+' → '+to,data.date+'  ·  '+data.guests+' guest(s)','Aircraft   Veyra A1','',data.notes.trim(),'','Concept itinerary only. No reservation has been made.'].join('\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
-  a.download='Aurelis-'+data.date+'.txt';
+  a.download='Veyra-'+data.date+'.txt';
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   $('form p').textContent='Your flight brief is ready. No reservation has been made.';
