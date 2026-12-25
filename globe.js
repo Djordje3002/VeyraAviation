@@ -4,7 +4,7 @@
 // This is a stylised illustration, not a navigation instrument.
 function createGlobe(canvas, reduced){
   const ctx=canvas.getContext('2d');
-  const routes=[['London','New York'],['Paris','Dubai'],['Geneva','Malé'],['Tokyo','Singapore'],['Los Angeles','Mexico City']];
+  const routes=[['London','New York'],['Paris','Dubai'],['Tokyo','Singapore'],['Los Angeles','Mexico City'],['Geneva','Malé']];
   const airports={
     London:[-.1,51.5],'New York':[-74,40.7],Paris:[2.35,48.9],Dubai:[55.3,25.2],
     Geneva:[6.1,46.2],'Malé':[73.5,4.2],Tokyo:[139.7,35.7],Singapore:[103.8,1.35],
@@ -29,13 +29,88 @@ function createGlobe(canvas, reduced){
       if(land.some(path=>ctx.isPointInPath(path,lon,lat))) dots.push([lon,c,Math.sin(lat*rad)]);
     }
   }
-  let index=0,center=-37,goal=-37,tilt=30,active=false,dragX=null,raf=0,last=0;
+  let index=0,center=-98,tilt=16,active=false,dragX=null,raf=0;
+  let flightStart=null, startLon, startTilt, endLon, endTilt;
+  const aircraft = new Path2D('M1 0 Q.98 -.1 .68 -.1 L.24 -.1 -.32 -.82 -.45 -.82 -.2 -.1 -.7 -.07 -.91 -.32 -1 -.32 -.92 0 -1 .32 -.91 .32 -.7 .07 -.2 .1 -.45 .82 -.32 .82 .24 .1 .68 .1 Q.98 .1 1 0');
+  const unit=t=>Math.max(0,Math.min(1,t));
+  const smooth=t=>t*t*(3-2*t);
+
+  function startFlight(){
+    const [from,to]=routes[index].map(name=>airports[name]);
+    const midpoint=(from[0]+to[0])/2;
+    startLon=center;
+    startTilt=tilt;
+    endLon=midpoint+360*Math.round((center-midpoint)/360);
+    endTilt=(from[1]+to[1])/2-14;
+    flightStart=null;
+    schedule();
+  }
+
+  function drawRoute(project, radius, progress, now) {
+    const points=routes[index].map(name=>{
+      const [lon,lat]=airports[name];
+      return project(lon,Math.cos(lat*rad),Math.sin(lat*rad));
+    });
+    const [[x,y,z],[u,v,w]]=points;
+    if(z<=0 || w<=0)return;
+    const px=1/(canvas.offsetWidth*.403);
+    const cx=(x+u)/2,cy=Math.min(y,v)-.46;
+    const t=progress, s=1-t;
+    // Split the quadratic at the aircraft, keeping the leading edge tangent to the path.
+    const bx=s*x+t*cx, by=s*y+t*cy;
+    const tx=s*(cx-x)+t*(u-cx), ty=s*(cy-y)+t*(v-cy);
+    const ax=bx+t*tx, ay=by+t*ty;
+    ctx.save();
+    ctx.globalAlpha=unit(Math.min(z,w)*5);
+    ctx.lineWidth=1.35*px;
+    ctx.strokeStyle='#f0c17f';
+    ctx.beginPath();ctx.moveTo(x,y);
+    ctx.quadraticCurveTo(bx,by,ax,ay);ctx.stroke();
+    const size=Math.max(4.2*px,.016);
+    points.forEach(([a,b],i)=>{
+      const strength=i?unit((t-.73)/.27):1;
+      ctx.save();
+      ctx.fillStyle='#1b130c';ctx.beginPath();ctx.arc(a,b,size*1.3,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#ffda98';
+      ctx.beginPath();ctx.arc(a,b,size*(.55+.45*strength),0,Math.PI*2);ctx.fill();
+      ctx.globalAlpha*=.48+.5*strength;
+      const pulse=reduced.matches?0:.45*Math.sin(now/415);
+      ctx.lineWidth=px;
+      ctx.beginPath();ctx.arc(a,b,size*(1.85+pulse*strength),0,Math.PI*2);ctx.stroke();
+      ctx.restore();
+      // Labels are drawn in screen pixels so they stay legible at both sizes.
+      ctx.save();
+      ctx.translate(a,b);
+      ctx.scale(px,px);
+      ctx.font='600 '+(canvas.offsetWidth<560?11:13)+'px Manrope, sans-serif';
+      ctx.textAlign='center';
+      ctx.textBaseline='top';
+      ctx.fillStyle='#ffebc9';
+      ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='#100e0fee';
+      const name=routes[index][i];
+      ctx.strokeText(name,0,14);ctx.fillText(name,0,14);
+      ctx.restore();
+    });
+    if(t>0 && t<1){
+      ctx.translate(ax,ay);
+      ctx.rotate(Math.atan2(ty,tx));
+      const scale=px*12*unit(Math.min(t,1-t)*12);
+      ctx.scale(scale,scale);
+      ctx.fillStyle='#fff1d0';
+      ctx.shadowColor='#d9964e';ctx.shadowBlur=radius*.04;
+      ctx.fill(aircraft);
+    }
+    ctx.restore();
+  }
   function draw(now){
     raf=0;
     if(!active) return;
-    const dt=Math.min(50,now-last||16);
-    last=now;
-    center+=(goal-center)*(reduced.matches?1:1-Math.exp(-dt/290));
+    if(flightStart===null) flightStart=now;
+    const elapsed=reduced.matches?Infinity:now-flightStart;
+    const turn=smooth(unit(elapsed/2250));
+    center=startLon+(endLon-startLon)*turn;
+    tilt=startTilt+(endTilt-startTilt)*turn;
+    const progress=smooth(unit((elapsed-880)/2700));
     const radius=canvas.width*.403, mid=canvas.width/2;
     const ct=Math.cos(tilt*rad),st=Math.sin(tilt*rad);
     const project=(lon,c,s)=>{
@@ -56,19 +131,7 @@ function createGlobe(canvas, reduced){
       ctx.beginPath();ctx.arc(x,y,.003+.002*z,0,Math.PI*2);ctx.fill();
     }
     ctx.globalAlpha=1;
-    const points=routes[index].map(name=>{
-      const [lon,lat]=airports[name];
-      return project(lon,Math.cos(lat*rad),Math.sin(lat*rad));
-    });
-    if(points.every(p=>p[2]>0)){
-      const [[x,y],[u,v]]=points;
-      ctx.strokeStyle='#e1ae69';ctx.lineWidth=.003;
-      ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo((x+u)/2,Math.min(y,v)-.45,u,v);ctx.stroke();
-      for(const [a,b] of points){
-        ctx.beginPath();ctx.arc(a,b,.018,0,Math.PI*2);ctx.fill();
-        ctx.beginPath();ctx.arc(a,b,.032+(reduced.matches?0:.012*Math.sin(now/540)),0,Math.PI*2);ctx.stroke();
-      }
-    }
+    if(elapsed>700) drawRoute(project,radius,progress,now);
     if(!reduced.matches) schedule();
   }
   function schedule(){if(active&&!raf) raf=requestAnimationFrame(draw)}
@@ -78,20 +141,26 @@ function createGlobe(canvas, reduced){
   canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);dragX=e.clientX};
   canvas.onpointermove=e=>{
     if(dragX===null)return;
-    goal-=(e.clientX-dragX)*150/canvas.clientWidth;
+    center-=(e.clientX-dragX)*150/canvas.clientWidth;
+    startLon=endLon=center;
+    startTilt=endTilt=tilt;
     dragX=e.clientX;
     schedule();
   };
   canvas.onlostpointercapture=()=>{dragX=null};
   return {
-    routes, show(value){active=value;if(value) resize()},
+    routes,
+    show(value){
+      active=value;
+      if(active){
+        if(flightStart!==null) center-=43;
+        startFlight();
+        resize();
+      }
+    },
     select(i){
       index=i;
-      const [a,b]=routes[i].map(name=>airports[name]);
-      const lon=(a[0]+b[0])/2;
-      goal=lon+360*Math.round((center-lon)/360);
-      tilt=(a[1]+b[1])/2-12;
-      schedule();
+      startFlight();
     }
   };
 }

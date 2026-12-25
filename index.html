@@ -9,23 +9,23 @@
   <link rel="icon" href="emblem.svg">
   <link rel="preload" href="horizon.webp" as="image">
   <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="flight.css?v=2">
-  <script src="globe.js" defer></script>
-  <script src="flight.js" defer></script>
+  <link rel="stylesheet" href="flight.css?v=3">
+  <script src="globe.js?v=3" defer></script>
+  <script src="flight.js?v=3" defer></script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="#experience" aria-label="Aurelis home"><img src="emblem.svg" alt="">Aurelis</a>
-    <nav id="links" aria-label="Flight chapters">
-      <a href="#experience">The experience</a>
-      <a href="#aircraft">Our aircraft</a>
-      <a href="#world">Your world</a>
-    </nav>
-    <button class="enquire" data-plan>Enquire <span class="arrow"></span></button>
-    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
-  </header>
   <main>
     <div class="stage">
+      <header role="banner">
+        <a class="brand" href="#experience" aria-label="Aurelis home"><img src="emblem.svg" alt="">Aurelis</a>
+        <nav id="links" aria-label="Flight chapters">
+          <a href="#experience">The experience</a>
+          <a href="#aircraft">Our aircraft</a>
+          <a href="#world">Your world</a>
+        </nav>
+        <button class="enquire" data-plan>Enquire <span class="arrow"></span></button>
+        <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
+      </header>
       <section class="view" aria-label="The experience">
         <div class="sky"><img src="horizon.webp" alt="Sunset above a rolling sea of clouds"></div>
         <div class="frame" aria-hidden="true">
@@ -75,15 +75,34 @@
             <span aria-hidden="true">→</span>
             <div><small>To</small><strong id="to"></strong></div>
           </div>
-          <div class="switch"><button id="prev" aria-label="Previous route">←</button><small id="count"></small><button id="next" aria-label="Next route">→</button></div>
+          <div class="switch">
+            <button id="prev" aria-label="Previous route">←</button>
+            <button id="tour" aria-label="Pause route tour"><small id="count"></small><i aria-hidden="true"></i></button>
+            <button id="next" aria-label="Next route">→</button>
+          </div>
         </article>
-        <footer><span>© 2026 Aurelis</span><a href="#experience">Back to top ↑</a></footer>
       </section>
       <button id="sound" aria-pressed="false" aria-label="Cabin ambience"><span><i></i><i></i><i></i><i></i><i></i></span><b>Sound off</b></button>
       <button class="cta" data-plan>Plan your flight <span class="arrow"></span></button>
       <div class="progress" aria-hidden="true"><div></div></div>
     </div>
   </main>
+  <footer>
+    <div class="footer-row">
+      <a class="brand" href="#experience" aria-label="Aurelis home page"><img src="emblem.svg" alt="">Aurelis</a>
+      <div class="footer-links" role="navigation" aria-label="Footer">
+        <a href="#experience">The experience</a>
+        <a href="#aircraft">Our aircraft</a>
+        <a href="#cabin">Cabin plan</a>
+        <a href="#world">Your world</a>
+      </div>
+      <a class="return" href="#experience">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="footer-row colophon">
+      <span>© 2026 Aurelis Private Aviation</span>
+      <a href="https://github.com/Djordje3002/AurelisFlight">View project ↗</a>
+    </div>
+  </footer>
   <dialog aria-labelledby="planner">
     <button id="close" aria-label="Close flight planner">×</button>
     <small>Aurelis &nbsp; / &nbsp; Private aviation</small>

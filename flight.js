@@ -15,6 +15,14 @@ const routeMap = createGlobe($('#earth'), reduced);
 let lengthPx, zoom, closeUp, jetHeight, position, target, lastTime, raf;
 let active = '', chapter = '';
 
+const horizon = $('.sky img');
+function openShade(){ view.classList.add('ready'); }
+if(horizon.complete) openShade();
+else {
+  horizon.addEventListener('load',openShade,{once:true});
+  horizon.addEventListener('error',openShade,{once:true});
+}
+
 function measure() {
   lengthPx = Math.max(1, $('main').offsetHeight - innerHeight);
   zoom = Math.max(innerWidth/frame.offsetWidth,innerHeight/frame.offsetHeight)*1.85;
@@ -68,8 +76,8 @@ function render(scroll) {
       if(link.hash==='#'+mode) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     }
-    sound.style.display = mode==='world' && innerWidth<761 ? 'none' : '';
     routeMap.show(mode==='world');
+    scheduleTour();
   }
   progressBar.style.transform='scaleY('+(.055+.945*scroll)+')';
   view.style.visibility = wash===1?'hidden':'visible';
@@ -127,8 +135,32 @@ reduced.addEventListener('change',measure);
 measure();
 if(Object.hasOwn(stops,location.hash.slice(1))) navigateTo(location.hash.slice(1));
 
-// A local-only itinerary, prefilled from the selected route.
+// Stop rotation while a visitor chooses a route or edits their own itinerary.
 const dialog = $('dialog'), form = $('form'), fields = form.elements;
+const tour = $('#tour');
+let timer, paused = reduced.matches;
+function scheduleTour(){
+  clearTimeout(timer);
+  tour.classList.toggle('paused',paused);
+  tour.disabled=reduced.matches;
+  tour.setAttribute('aria-label',reduced.matches?'Route number':paused?'Play route tour':'Pause route tour');
+  if(!paused && !reduced.matches && chapter==='world' && !dialog.open && !document.hidden){
+    timer=setTimeout(()=>selectRoute(1),6600);
+  }
+}
+function pauseTour(){
+  paused=true;
+  scheduleTour();
+}
+document.addEventListener('visibilitychange',scheduleTour);
+reduced.addEventListener('change',pauseTour);
+$('#earth').addEventListener('pointerdown',pauseTour);
+tour.onclick=()=>{
+  paused=!paused;
+  if(paused) scheduleTour();
+  else selectRoute(1);
+};
+
 for(let i=1;i<=12;i++) fields.guests.add(new Option(String(i),i));
 fields.guests.value='2';
 let routeIndex=0;
@@ -139,17 +171,27 @@ function selectRoute(step){
   $('#from').textContent=fields.origin.value=from;
   $('#to').textContent=fields.destination.value=to;
   $('#count').textContent='0'+(routeIndex+1)+' / 0'+total;
+  if(step && !reduced.matches){
+    const route=$('.route');
+    route.classList.remove('changing');
+    void route.offsetWidth;
+    route.classList.add('changing');
+  }
   routeMap.select(routeIndex);
+  scheduleTour();
 }
 selectRoute(0);
-$('#prev').onclick=()=>selectRoute(-1);
-$('#next').onclick=()=>selectRoute(1);
+$('#prev').onclick=()=>{pauseTour();selectRoute(-1)};
+$('#next').onclick=()=>{pauseTour();selectRoute(1)};
+form.addEventListener('input',pauseTour);
+dialog.addEventListener('close',scheduleTour);
 for(const button of document.querySelectorAll('[data-plan]')) button.onclick=()=>{
   toggleMenu(false);
   const now=new Date();
   fields.date.min=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
   $('form p').textContent='A concept itinerary saved on your device. No reservation is made.';
   dialog.showModal();
+  scheduleTour();
 };
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog && !dialog.matches(':hover')) dialog.close()};
