@@ -30,7 +30,7 @@ nav a[aria-current]:after{opacity:.5}
 .arrow:after{height:0;width:1em;transform:rotate(-45deg);border-right:0}
 button:hover .arrow{transform:translate(2px,-2px)}
 main{height:860svh}
-.stage{height:100dvh;position:sticky;top:0;overflow:hidden;isolation:isolate;background:#110f0e}
+.stage{height:100dvh;position:sticky;top:0;overflow:clip;isolation:isolate;background:#110f0e}
 section,.sky,.intro,.frame .wall{position:absolute;inset:0}
 .sky{overflow:hidden}
 .sky img{width:100%;height:100%;object-fit:cover;filter:saturate(.64) brightness(1.08);animation:drift 26s ease-in-out infinite alternate}
@@ -93,7 +93,7 @@ h1{top:48%;transform:translateY(-50%);font-size:min(7.15vw,13svh);line-height:1.
 .split span:last-child{color:#684d35}
 .craft{position:absolute;top:49%;left:50%;height:min(73svh,52vw);aspect-ratio:.8;transform:translate(-50%,-50%)}
 .craft img{width:100%;height:100%;position:absolute;inset:0}
-.plane{filter:drop-shadow(0 1.2vh 1.3vh #2a180990)}
+.craft{filter:drop-shadow(0 1.1vh 1.25vh #2a180976)}
 .facts>div{width:23%}
 .specs h2{margin:.55em 0 .85em;font-size:4vw}
 dl>div{display:flex;justify-content:space-between;align-items:baseline;padding:1em 0;border-top:1px solid #684f352e}
@@ -101,7 +101,7 @@ dt{font-size:.9em;color:#685445}
 h3{font-size:3.55vw;line-height:1.08}
 .cabin-copy p{margin:1.8em 0;line-height:1.75;max-width:27em}
 #reveal{padding-bottom:.7em;border-bottom:1px solid #715f4b}
-.world{background:#110f10;overflow:hidden}
+.world{background:#110f10;overflow:clip}
 .world h2{color:#231f1c;position:absolute;top:8%;font-size:21vw;line-height:1.1;width:100%;text-align:center}
 #earth{position:absolute;width:min(81vw,112svh);aspect-ratio:1;right:1vw;top:16%;cursor:grab;touch-action:pan-y}
 #earth:active{cursor:grabbing}
@@ -115,7 +115,7 @@ h3{font-size:3.55vw;line-height:1.08}
 .route strong{font-weight:600;font-size:1.15em}
 .switch button{min-height:42px;width:42px;border:1px solid #36261466;border-radius:100%;font-size:1.35em}
 .switch button:hover{background:#140d09;color:var(--paper)}
-footer{left:17%;bottom:calc(4.3svh + 15px);color:#d5ba96}
+footer{left:max(17%,170px);bottom:calc(4.3svh + 15px);color:#d5ba96}
 dialog{background:#efe3d1;color:#211910;padding:clamp(24px,4vw,68px);width:min(565px,94vw);border:0;max-height:94dvh}
 dialog[open]{animation:enter .5s var(--speed)}
 dialog::backdrop{background:#0b0808b8;backdrop-filter:blur(9px)}
@@ -130,13 +130,13 @@ form p{font-size:12px;line-height:1.6}
 body:has(dialog[open]){overflow:hidden}
 noscript{position:fixed;bottom:15%;left:10%}
 @media(max-aspect-ratio:1/1){
-  :root{--frame:min(52vw,40svh)}
-  .frame{top:44%}
-  h1{font-size:10.4vw;top:72%;line-height:.94}
+  :root{--frame:min(63vw,37svh)}
+  .frame{top:39%}
+  h1{font-size:min(12.5vw,6.5svh);top:72%;line-height:.94}
   .intro p{bottom:12%;font-size:11px}
   .intro p:before{display:none}
   #discover{bottom:14%;font-size:11px}
-  .craft{height:min(52svh,79vw);top:44%}
+  .craft{height:min(48svh,97vw);top:40%}
   .facts{align-items:flex-end;bottom:15%;gap:30px}
   .facts>div{width:49%}
   .specs h2{font-size:6vw;margin:.3em 0}
@@ -146,12 +146,12 @@ noscript{position:fixed;bottom:15%;left:10%}
   h3{font-size:5.5vw}
   #reveal{margin-top:1em;font-size:11px}
   .split{top:-48%;font-size:10vw}
-  .ticket{top:62%;width:235px;padding:1.6em}
-  .ticket h3{font-size:34px;margin:.55em 0}
-  #earth{width:106vw;right:-16%;top:20%}
+  .ticket{top:63%;width:223px;padding:1.6em}
+  .ticket h3{font-size:33px;margin:.55em 0}
+  #earth{width:min(120vw,76svh);right:-15%;top:14%}
   .world h2{top:13%}
   footer span{display:none}
-  footer{justify-content:flex-end;font-size:10px}
+  footer{left:auto;justify-content:flex-end;font-size:10px}
 }
 @media(max-width:760px){
   header{height:10svh}
@@ -166,8 +166,8 @@ noscript{position:fixed;bottom:15%;left:10%}
   footer{bottom:calc(3.5svh + 16px)}
 }
 @media(max-height:720px) and (max-aspect-ratio:1/1){
-  .frame{top:38%}
-  h1{top:68%;font-size:9.3vw}
+  .frame{top:36%}
+  h1{top:68%;font-size:min(9.3vw,5.3svh)}
   .intro p,#discover{bottom:15%}
   .craft{height:44svh;top:39%}
   .ticket{top:56%}
