@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aurelis — Private Aviation</title>
+  <meta name="description" content="Open the window above the clouds, explore the Aurelis A1 cabin and plan a private flight in an interactive aviation concept.">
+  <meta name="theme-color" content="#110f0e">
+  <link rel="icon" href="emblem.svg">
+  <link rel="preload" href="horizon.webp" as="image">
+  <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="flight.css">
+  <script src="globe.js" defer></script>
+  <script src="flight.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#experience" aria-label="Aurelis home"><img src="emblem.svg" alt="">Aurelis</a>
+    <nav id="links" aria-label="Flight chapters">
+      <a href="#experience">The experience</a>
+      <a href="#aircraft">Our aircraft</a>
+      <a href="#world">Your world</a>
+    </nav>
+    <button class="enquire" data-plan>Enquire <span class="arrow"></span></button>
+    <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
+  </header>
+  <main>
+    <div class="stage">
+      <section class="view" aria-label="The experience">
+        <div class="sky"><img src="horizon.webp" alt="Sunset above a rolling sea of clouds"></div>
+        <div class="frame" aria-hidden="true">
+          <div class="wall"></div>
+          <div class="rim"><div class="bevel"><div class="seal"><div class="glass">
+            <div class="shade"></div>
+          </div></div></div></div>
+        </div>
+        <div class="intro">
+          <h1>Beyond<br>luxury.</h1>
+          <p>Time is yours again.<br>Private aviation by Aurelis.</p>
+          <button id="discover">Scroll to explore <span>↓</span></button>
+        </div>
+      </section>
+      <section class="fleet" aria-label="Our aircraft" inert>
+        <h2 class="split"><span>Fly in</span> <span>freedom.</span></h2>
+        <div class="craft">
+          <img class="outline" src="cabin.svg" alt="Floor plan of the twelve-seat cabin">
+          <img class="plane" src="a1.webp" alt="Aurelis A1 in obsidian black with champagne trim">
+        </div>
+        <div class="facts">
+          <div class="specs">
+            <small>The signature aircraft</small>
+            <h2>Aurelis <em>A1</em></h2>
+            <dl>
+              <div><dt>Cabin</dt><dd>12 guests</dd></div>
+              <div><dt>Flight class</dt><dd>Long range</dd></div>
+              <div><dt>Layout</dt><dd>Three zones</dd></div>
+              <div><dt>Itinerary</dt><dd>Made to measure</dd></div>
+            </dl>
+          </div>
+          <div class="cabin-copy">
+            <h3>Your space.<br><em>Your pace.</em></h3>
+            <p>Close the door on the day. Settle in for dinner, take a meeting, or sleep until the lights of your next city appear.</p>
+            <button id="reveal">View cabin plan <span class="arrow"></span></button>
+          </div>
+        </div>
+      </section>
+      <section class="world" aria-label="Your world" inert>
+        <h2>Limitless.</h2>
+        <canvas id="earth" aria-label="Rotating dotted globe showing the featured flight route"></canvas>
+        <article class="ticket">
+          <small>Aurelis <img src="emblem.svg" alt=""></small>
+          <h3>Your world.<br>Closer.</h3>
+          <div class="route" aria-live="polite">
+            <div><small>From</small><strong id="from"></strong></div>
+            <span aria-hidden="true">→</span>
+            <div><small>To</small><strong id="to"></strong></div>
+          </div>
+          <div class="switch"><button id="prev" aria-label="Previous route">←</button><small id="count"></small><button id="next" aria-label="Next route">→</button></div>
+        </article>
+        <footer><span>© 2026 Aurelis</span><a href="#experience">Back to top ↑</a></footer>
+      </section>
+      <button id="sound" aria-pressed="false" aria-label="Cabin ambience"><span><i></i><i></i><i></i><i></i><i></i></span><b>Sound off</b></button>
+      <button class="cta" data-plan>Plan your flight <span class="arrow"></span></button>
+      <div class="progress" aria-hidden="true"><div></div></div>
+    </div>
+  </main>
+  <dialog aria-labelledby="planner">
+    <button id="close" aria-label="Close flight planner">×</button>
+    <small>Aurelis &nbsp; / &nbsp; Private aviation</small>
+    <h2 id="planner">Plan your flight.</h2>
+    <form>
+      <label>From<input name="origin" required maxlength="60" placeholder="Departure city"></label>
+      <label>To<input name="destination" required maxlength="60" placeholder="Arrival city"></label>
+      <label>Departure<input name="date" type="date" required></label>
+      <label>Guests<select name="guests"></select></label>
+      <label class="wide">Preferences<textarea name="notes" rows="2" maxlength="400" placeholder="Timing, catering or cabin requests"></textarea></label>
+      <button class="wide" type="submit">Download flight brief <span>↓</span></button>
+      <p class="wide" role="status">A concept itinerary saved on your device. No reservation is made.</p>
+    </form>
+  </dialog>
+  <noscript>Enable JavaScript to explore the aircraft and plan your flight.</noscript>
+</body>
+</html>

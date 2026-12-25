@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none" stroke="#483829" stroke-width="2">
+  <defs>
+    <g id="seat">
+      <rect width="36" height="50" rx="10" fill="#e9dac3"/>
+      <rect x="3" y="5" width="30" height="29" rx="6"/>
+      <rect x="-3" y="13" width="5" height="21" rx="2" fill="#eadbc5"/>
+      <rect x="34" y="13" width="5" height="21" rx="2" fill="#eadbc5"/>
+      <path d="M3 40 Q18 34 33 40"/>
+    </g>
+    <g id="club">
+      <use href="#seat" x="350"/><use href="#seat" x="414"/>
+      <g transform="translate(800 140) rotate(180)">
+        <use href="#seat" x="350"/><use href="#seat" x="414"/>
+      </g>
+      <path d="M341 55h17v30h-17m118-30h-17v30h17"/>
+    </g>
+    <path id="hull" d="M400 6Q335 102 335 242V748Q338 864 400 994Q462 864 465 748V242Q465 102 400 6Z"/>
+  </defs>
+  <use href="#hull" stroke-width="3"/>
+  <use href="#hull" transform="translate(40 25) scale(.9 .95)"/>
+  <path d="M351 158q49-80 98 0l4 25q-53-60-106 0Zm49-40v34M342 246h116m-116 52h38v-52m78 52h-38v-52M342 768h116m-110 49h104m-88 58h72m-59 46h46m-23-153v49"/>
+  <use href="#seat" x="354" y="186"/><use href="#seat" x="410" y="186"/>
+  <use href="#club" y="310"/><use href="#club" y="465"/><use href="#club" y="620"/>
+  <circle cx="366" cy="272" r="8"/><circle cx="428" cy="792" r="12"/>
+  <path d="M354 776h36v32h-36zm34-526h24m-24 511h24" stroke-width="1"/>
+</svg>
