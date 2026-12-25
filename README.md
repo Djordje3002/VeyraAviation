@@ -1,6 +1,6 @@
 # Veyra Aviation
 
-[**Open the live experience ↗**](https://djordje3002.github.io/AurelisFlight/) · [Aircraft](https://djordje3002.github.io/AurelisFlight/#aircraft) · [Cabin plan](https://djordje3002.github.io/AurelisFlight/#cabin) · [Routes](https://djordje3002.github.io/AurelisFlight/#world)
+[**Open the live experience ↗**](https://djordje3002.github.io/VeyraAviation/) · [Aircraft](https://djordje3002.github.io/VeyraAviation/#aircraft) · [Cabin plan](https://djordje3002.github.io/VeyraAviation/#cabin) · [Routes](https://djordje3002.github.io/VeyraAviation/#world)
 
 Veyra Aviation is a fictional private aviation brand. This interactive site follows one journey from the passenger window to a view of the whole aircraft, then opens up the cabin and traces possible flights across a rotating globe.
 
@@ -40,8 +40,8 @@ The phone layout moves the aircraft details below the jet and puts navigation in
 Clone the repository and open **index.html** in a recent browser. All runtime assets are included. No dependencies, API keys, build step or external font requests are needed.
 
 ```sh
-git clone https://github.com/Djordje3002/AurelisFlight.git
-cd AurelisFlight
+git clone https://github.com/Djordje3002/VeyraAviation.git
+cd VeyraAviation
 python3 -m http.server 8000
 ```
 
