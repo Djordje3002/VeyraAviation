@@ -1,10 +1,16 @@
-# Veyra Aviation
+<h1 align="center">Veyra Aviation</h1>
 
-[**Open the live experience ↗**](https://djordje3002.github.io/VeyraAviation/) · [Aircraft](https://djordje3002.github.io/VeyraAviation/#aircraft) · [Cabin plan](https://djordje3002.github.io/VeyraAviation/#cabin) · [Routes](https://djordje3002.github.io/VeyraAviation/#world)
+<p align="center">Open the window shade, look inside the A1 jet and follow five routes across a rotating globe.</p>
 
-Veyra Aviation is a fictional private aviation brand. This interactive site follows one journey from the passenger window to a view of the whole aircraft, then opens up the cabin and traces possible flights across a rotating globe.
+<p align="center"><a href="https://djordje3002.github.io/VeyraAviation/"><strong>Start the flight ↗</strong></a> &nbsp; · &nbsp; JavaScript · SVG · Canvas 2D</p>
 
-![Sunset over the clouds, the view through the Veyra window](horizon.webp)
+[![Sunset over the clouds, the view through the Veyra window](horizon.webp)](https://djordje3002.github.io/VeyraAviation/)
+
+[Aircraft](https://djordje3002.github.io/VeyraAviation/#aircraft) · [Cabin plan](https://djordje3002.github.io/VeyraAviation/#cabin) · [Routes](https://djordje3002.github.io/VeyraAviation/#world)
+
+## From a window seat to a world map
+
+Watch the roof of the aircraft as it settles into the overhead view. A moving mask aligns the fuselage with an SVG cabin plan. The route selector then switches to a Canvas globe, where the arrows on the boarding card bring each city pair into view.
 
 ## Take the tour
 
@@ -88,3 +94,5 @@ The smoke test checks the aircraft transition, route selection, downloaded itine
 The site is served directly from the root of the **main** branch. To deploy a fork, select **Settings → Pages → Deploy from a branch → main → / (root)** and save. Update the live links at the top of this README to your fork. Relative asset paths work under a repository subdirectory.
 
 Built by [Djordje3002](https://github.com/Djordje3002).
+
+[Start the flight ↗](https://djordje3002.github.io/VeyraAviation/) · [More interactive projects](https://github.com/Djordje3002#03--creative-development--3d)
